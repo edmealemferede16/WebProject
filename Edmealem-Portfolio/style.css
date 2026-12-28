@@ -1,0 +1,1804 @@
+
+/* =========================================================
+   EDMEALEM FEREDE - PERSONAL PORTFOLIO
+   Complete Responsive Stylesheet
+   Unified Dark / Light Theme
+========================================================= */
+
+
+/* =========================================================
+   1. ROOT VARIABLES - DEFAULT DARK THEME
+========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #38bdf8;
+
+    --background: #0b1120;
+    --background-light: #111c32;
+    --card-background: #14213a;
+    --card-hover-background: #1a2b49;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #b6c3d5;
+
+    --border: rgba(148, 163, 184, 0.18);
+
+    --success: #22c55e;
+    --danger: #ef4444;
+    --white: #ffffff;
+
+    --container-width: 1150px;
+
+    --transition: all 0.3s ease;
+
+    --shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+
+    --header-background: rgba(11, 17, 32, 0.94);
+    --footer-background: #070c17;
+    --input-background: #0b1120;
+}
+
+
+/* =========================================================
+   2. DARK THEME
+========================================================= */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #0b1120;
+    --background-light: #111c32;
+    --card-background: #14213a;
+    --card-hover-background: #1a2b49;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #b6c3d5;
+
+    --border: rgba(148, 163, 184, 0.18);
+
+    --header-background: rgba(11, 17, 32, 0.94);
+    --footer-background: #070c17;
+    --input-background: #0b1120;
+
+    --shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   3. LIGHT THEME
+========================================================= */
+
+html[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #f8fafc;
+    --background-light: #eef2f7;
+    --card-background: #ffffff;
+    --card-hover-background: #f1f5f9;
+
+    --text-primary: #172033;
+    --text-secondary: #536174;
+
+    --border: rgba(30, 41, 59, 0.14);
+
+    --header-background: rgba(248, 250, 252, 0.96);
+    --footer-background: #e2e8f0;
+    --input-background: #ffffff;
+
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+
+/* =========================================================
+   4. GLOBAL RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* =========================================================
+   5. REUSABLE SECTION
+========================================================= */
+
+.section {
+    width: 100%;
+    max-width: var(--container-width);
+
+    margin: 0 auto;
+    padding: 100px 25px;
+}
+
+.section h2 {
+    position: relative;
+
+    margin-bottom: 45px;
+
+    color: var(--text-primary);
+
+    font-size: clamp(28px, 4vw, 38px);
+    text-align: center;
+}
+
+.section h2::after {
+    content: "";
+
+    display: block;
+
+    width: 65px;
+    height: 4px;
+
+    margin: 14px auto 0;
+
+    background: var(--primary);
+
+    border-radius: 10px;
+}
+
+.section-description {
+    max-width: 700px;
+
+    margin: -25px auto 45px;
+
+    color: var(--text-secondary);
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   6. NAVIGATION
+========================================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    width: 100%;
+
+    background: var(--header-background);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border);
+
+    transition: background 0.3s ease;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: var(--container-width);
+    min-height: 75px;
+
+    margin: auto;
+    padding: 12px 25px;
+
+    gap: 20px;
+}
+
+.logo {
+    color: var(--text-primary);
+
+    font-size: 25px;
+    font-weight: 800;
+
+    white-space: nowrap;
+}
+
+.logo::after {
+    content: ".";
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-links a {
+    position: relative;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--secondary);
+
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--secondary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================================
+   7. MOBILE MENU BUTTON
+========================================================= */
+
+.menu-toggle {
+    display: none;
+
+    padding: 5px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--text-primary);
+
+    font-size: 30px;
+}
+
+
+/* =========================================================
+   8. THEME TOGGLE BUTTON
+========================================================= */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 42px;
+    min-height: 42px;
+
+    padding: 9px 13px;
+
+    background: var(--card-background);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--primary);
+    color: var(--white);
+
+    border-color: var(--primary);
+
+    transform: translateY(-2px);
+}
+
+.theme-toggle i {
+    font-size: 17px;
+}
+
+.theme-toggle:active {
+    transform: scale(0.97);
+}
+
+
+/* =========================================================
+   9. HERO SECTION
+========================================================= */
+
+.hero {
+    display: grid;
+
+    grid-template-columns: 1.2fr 0.8fr;
+
+    align-items: center;
+    gap: 60px;
+
+    min-height: 100vh;
+
+    max-width: var(--container-width);
+
+    margin: auto;
+    padding: 130px 25px 70px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.welcome {
+    margin-bottom: 20px;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    margin-bottom: 18px;
+
+    color: var(--text-primary);
+
+    font-size: clamp(35px, 5vw, 60px);
+    line-height: 1.2;
+}
+
+.hero-content h1 span {
+    color: var(--secondary);
+}
+
+.typing-heading {
+    margin-bottom: 22px;
+
+    color: var(--text-secondary);
+
+    font-size: clamp(20px, 3vw, 29px);
+}
+
+.typing-heading span {
+    color: var(--secondary);
+}
+
+.hero-content > p:not(.welcome) {
+    max-width: 570px;
+
+    margin-bottom: 30px;
+
+    color: var(--text-secondary);
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   10. HERO BUTTONS
+========================================================= */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 25px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border: 2px solid var(--primary);
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+
+    border-color: var(--primary-dark);
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+.cv-btn {
+    background: transparent;
+
+    border-color: var(--secondary);
+
+    color: var(--secondary);
+}
+
+.cv-btn:hover {
+    background: var(--secondary);
+
+    border-color: var(--secondary);
+
+    color: #0b1120;
+}
+
+
+/* =========================================================
+   11. HERO SOCIAL LINKS
+========================================================= */
+
+.social-links {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.social-links a {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--secondary);
+}
+
+
+/* =========================================================
+   12. HERO IMAGE
+========================================================= */
+
+.hero-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image::before {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    background: var(--primary);
+
+    opacity: 0.12;
+
+    border-radius: 50%;
+
+    filter: blur(70px);
+}
+
+.hero-image img {
+    position: relative;
+    z-index: 1;
+
+    width: 320px;
+    height: 380px;
+
+    object-fit: cover;
+
+    border: 4px solid rgba(56, 189, 248, 0.7);
+    border-radius: 25px;
+
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+}
+
+.hero-image img:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+
+/* =========================================================
+   13. ABOUT SECTION
+========================================================= */
+
+#about {
+    max-width: 100%;
+
+    padding-left: max(25px, calc((100% - var(--container-width)) / 2));
+    padding-right: max(25px, calc((100% - var(--container-width)) / 2));
+
+    background: var(--background-light);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+#about > p {
+    max-width: 850px;
+
+    margin: auto;
+
+    color: var(--text-secondary);
+
+    font-size: 17px;
+
+    text-align: center;
+    line-height: 2;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   14. GENERAL CARDS
+========================================================= */
+
+.card {
+    margin-bottom: 22px;
+    padding: 28px;
+
+    background: var(--card-background);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--secondary);
+
+    box-shadow: var(--shadow);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+
+    color: var(--secondary);
+
+    font-size: 21px;
+}
+
+.card p {
+    margin-bottom: 8px;
+
+    color: var(--text-secondary);
+
+    overflow-wrap: anywhere;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+   15. EDUCATION SECTION
+========================================================= */
+
+#education .card {
+    max-width: 850px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    border-left: 4px solid var(--primary);
+}
+
+
+/* =========================================================
+   16. SKILLS SECTION
+========================================================= */
+
+.skills-container {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.skills-container .card {
+    margin: 0;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.skill-tags span {
+    padding: 7px 13px;
+
+    background: rgba(37, 99, 235, 0.15);
+
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 6px;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   17. SERVICES SECTION
+========================================================= */
+
+#services {
+    max-width: 100%;
+
+    padding-left: max(25px, calc((100% - var(--container-width)) / 2));
+    padding-right: max(25px, calc((100% - var(--container-width)) / 2));
+
+    background: var(--background-light);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.services-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.service-card {
+    padding: 28px 20px;
+
+    background: var(--card-background);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--secondary);
+
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    margin-bottom: 18px;
+
+    font-size: 40px;
+}
+
+.service-card h3 {
+    margin-bottom: 12px;
+
+    color: var(--secondary);
+
+    font-size: 18px;
+}
+
+.service-card p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   18. PROJECTS SECTION
+========================================================= */
+
+.projects-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--card-background);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--secondary);
+
+    box-shadow: var(--shadow);
+}
+
+.project-image {
+    width: 100%;
+    height: 210px;
+
+    overflow: hidden;
+
+    background: var(--background-light);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.08);
+}
+
+.project-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    padding: 23px;
+}
+
+.project-category {
+    display: inline-block;
+
+    width: fit-content;
+
+    margin-bottom: 13px;
+    padding: 5px 11px;
+
+    background: rgba(56, 189, 248, 0.1);
+
+    border-radius: 5px;
+
+    color: var(--secondary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.project-content h3 {
+    margin-bottom: 12px;
+
+    color: var(--text-primary);
+
+    font-size: 20px;
+}
+
+.project-content p {
+    margin-bottom: 18px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.technology-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: auto;
+    margin-bottom: 18px;
+}
+
+.technology-tags span {
+    padding: 5px 10px;
+
+    background: rgba(37, 99, 235, 0.15);
+
+    border-radius: 5px;
+
+    color: var(--secondary);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+.project-links a {
+    color: var(--secondary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.project-links a:hover {
+    color: var(--text-primary);
+}
+
+
+/* =========================================================
+   19. EXPERIENCE SECTION
+========================================================= */
+
+#experience .card {
+    max-width: 850px;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    border-left: 4px solid var(--secondary);
+}
+
+
+/* =========================================================
+   20. CONTACT SECTION
+========================================================= */
+
+#contact {
+    max-width: 100%;
+
+    padding-left: 25px;
+    padding-right: 25px;
+
+    background: var(--background-light);
+
+    border-top: 1px solid var(--border);
+}
+
+#contact .section-description {
+    margin-bottom: 35px;
+}
+
+#contactForm {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    max-width: 650px;
+
+    margin: auto;
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+
+    padding: 15px 17px;
+
+    background: var(--input-background);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    outline: none;
+
+    transition: var(--transition);
+}
+
+#contactForm input::placeholder,
+#contactForm textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: var(--secondary);
+
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+#contactForm textarea {
+    min-height: 170px;
+
+    resize: vertical;
+}
+
+#contactForm button {
+    align-self: flex-start;
+
+    min-width: 150px;
+}
+
+#sendButton:disabled {
+    opacity: 0.65;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+#formMessage {
+    max-width: 650px;
+
+    margin: 15px auto 0;
+
+    text-align: center;
+}
+
+.success-message,
+.error-message {
+    max-width: 650px;
+
+    margin: 0 auto 25px;
+    padding: 14px 18px;
+
+    border-radius: 7px;
+
+    text-align: center;
+}
+
+.success-message {
+    background: rgba(34, 197, 94, 0.12);
+
+    border: 1px solid var(--success);
+
+    color: #16a34a;
+}
+
+.error-message {
+    background: rgba(239, 68, 68, 0.12);
+
+    border: 1px solid var(--danger);
+
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   21. SOCIAL MEDIA SECTION
+   Unified with Contact Section
+========================================================= */
+
+.social-section {
+    position: relative;
+
+    width: 100%;
+
+    padding: 90px 20px;
+
+    background: var(--background-light);
+    color: var(--text-primary);
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    overflow: hidden;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.social-container {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+}
+
+.social-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.social-section h2 {
+    margin: 0 0 15px;
+
+    color: var(--text-primary);
+
+    font-size: 34px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.social-intro {
+    max-width: 650px;
+
+    margin: 0 auto 42px;
+
+    color: var(--text-secondary);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   22. SOCIAL MEDIA GRID
+========================================================= */
+
+.social-media-links {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   23. SOCIAL MEDIA CARDS
+   All Cards Use the Same Theme Colors
+========================================================= */
+
+.social-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 0;
+    min-height: 185px;
+
+    padding: 28px 18px;
+
+    background: var(--card-background);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.social-card:hover {
+    transform: translateY(-7px);
+
+    background: var(--card-hover-background);
+
+    border-color: var(--secondary);
+
+    box-shadow: var(--shadow);
+}
+
+.social-card:focus-visible {
+    outline: 3px solid var(--secondary);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   24. SOCIAL MEDIA ICONS
+========================================================= */
+
+.social-icon {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 62px;
+    height: 62px;
+
+    margin-bottom: 3px;
+
+    background: var(--background-light);
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    font-size: 30px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.social-card:hover .social-icon {
+    transform: scale(1.08);
+}
+
+
+/* =========================================================
+   25. SOCIAL MEDIA TEXT
+========================================================= */
+
+.social-name {
+    color: var(--text-primary);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.social-card-description {
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.social-arrow {
+    margin-top: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 13px;
+
+    transition: transform 0.3s ease;
+}
+
+.social-card:hover .social-arrow {
+    transform: translate(3px, -3px);
+}
+
+.social-bottom-text {
+    margin-top: 38px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   26. SOCIAL PLATFORM ICON COLORS
+   Only Icons Have Platform-Specific Colors
+   Card Backgrounds Remain Unified
+========================================================= */
+
+.github-card .social-icon {
+    color: #c9d1d9;
+}
+
+.linkedin-card .social-icon {
+    color: #0a66c2;
+}
+
+.facebook-card .social-icon {
+    color: #1877f2;
+}
+
+.instagram-card .social-icon {
+    color: #e1306c;
+}
+
+.x-card .social-icon {
+    color: var(--text-primary);
+}
+
+.youtube-card .social-icon {
+    color: #ff0000;
+}
+
+.tiktok-card .social-icon {
+    color: #25f4ee;
+}
+
+.telegram-card .social-icon {
+    color: #229ed9;
+}
+
+.whatsapp-card .social-icon {
+    color: #25d366;
+}
+
+
+/* Platform Icon Hover Backgrounds */
+
+.github-card:hover .social-icon {
+    color: #ffffff;
+    background: #24292f;
+}
+
+.linkedin-card:hover .social-icon {
+    color: #ffffff;
+    background: #0a66c2;
+}
+
+.facebook-card:hover .social-icon {
+    color: #ffffff;
+    background: #1877f2;
+}
+
+.instagram-card:hover .social-icon {
+    color: #ffffff;
+    background: #e1306c;
+}
+
+.x-card:hover .social-icon {
+    color: #000000;
+    background: #ffffff;
+}
+
+.youtube-card:hover .social-icon {
+    color: #ffffff;
+    background: #ff0000;
+}
+
+.tiktok-card:hover .social-icon {
+    color: #000000;
+    background: #25f4ee;
+}
+
+.telegram-card:hover .social-icon {
+    color: #ffffff;
+    background: #229ed9;
+}
+
+.whatsapp-card:hover .social-icon {
+    color: #ffffff;
+    background: #25d366;
+}
+
+
+/* =========================================================
+   27. FOOTER
+========================================================= */
+
+footer {
+    padding: 25px 15px;
+
+    background: var(--footer-background);
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    transition: background 0.3s ease;
+}
+
+footer p {
+    color: var(--text-secondary);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   28. ANIMATIONS
+========================================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.hero-image {
+    animation: fadeIn 1s ease forwards;
+}
+
+
+/* =========================================================
+   29. SMALL DESKTOP AND TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+    .hero-image img {
+        width: 280px;
+        height: 340px;
+    }
+
+    .services-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   30. TABLET AND MOBILE NAVIGATION
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+
+        top: 70px;
+        left: 0;
+
+        display: none;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+
+        width: 100%;
+
+        max-height: calc(100vh - 70px);
+
+        overflow-y: auto;
+
+        padding: 10px 25px 20px;
+
+        background: var(--background-light);
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+
+        padding: 12px 0;
+
+        font-size: 15px;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .nav-links a.active {
+        color: var(--secondary);
+    }
+
+    .theme-toggle {
+        margin: 8px 0;
+    }
+}
+
+
+/* =========================================================
+   31. TABLET LAYOUT
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+
+        padding-top: 125px;
+
+        gap: 45px;
+
+        text-align: center;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-content > p:not(.welcome) {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .social-links {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        width: 260px;
+        height: 310px;
+    }
+
+    .section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .social-section {
+        padding: 75px 20px;
+    }
+
+    .social-media-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+}
+
+
+/* =========================================================
+   32. SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content > p:not(.welcome) {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .social-links {
+        gap: 15px;
+    }
+
+    .hero-image img {
+        width: 230px;
+        height: 280px;
+    }
+
+    .section {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .section h2 {
+        font-size: 27px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .project-image {
+        height: 200px;
+    }
+
+    #contactForm button {
+        width: 100%;
+    }
+
+    .social-section {
+        padding: 65px 15px;
+    }
+
+    .social-section h2 {
+        font-size: 27px;
+    }
+
+    .social-intro {
+        margin-bottom: 30px;
+
+        font-size: 14px;
+    }
+
+    .social-media-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 13px;
+    }
+
+    .social-card {
+        min-height: 155px;
+
+        padding: 20px 10px;
+
+        border-radius: 14px;
+
+        gap: 9px;
+    }
+
+    .social-icon {
+        width: 50px;
+        height: 50px;
+
+        border-radius: 13px;
+
+        font-size: 25px;
+    }
+
+    .social-name {
+        font-size: 15px;
+    }
+
+    .social-card-description {
+        font-size: 11px;
+    }
+
+    .social-bottom-text {
+        margin-top: 28px;
+
+        font-size: 13px;
+    }
+
+    .theme-toggle {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   33. VERY SMALL MOBILE DEVICES
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-image img {
+        width: 210px;
+        height: 260px;
+    }
+
+    .social-media-links {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .social-card {
+        min-height: 105px;
+
+        flex-direction: row;
+        justify-content: flex-start;
+
+        padding: 15px 20px;
+    }
+
+    .social-icon {
+        flex-shrink: 0;
+
+        width: 45px;
+        height: 45px;
+    }
+
+    .social-name {
+        flex: 1;
+
+        text-align: left;
+    }
+
+    .social-card-description {
+        display: none;
+    }
+}
+
+
+/* =========================================================
+   34. ACCESSIBILITY
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--secondary);
+
+    outline-offset: 4px;
+}
+
+.social-card:focus-visible {
+    outline: 3px solid var(--secondary);
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   35. MISSING IMAGE FALLBACK
+========================================================= */
+
+.image-not-found {
+    object-fit: contain;
+
+    min-height: 100px;
+
+    background: var(--background-light);
+}
+
+
+/* =========================================================
+   36. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   END OF PORTFOLIO STYLESHEET
+========================================================= */
